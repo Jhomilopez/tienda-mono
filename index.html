@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet store el mono</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="pagina-inicial">
+    <div class="caja-login" style="max-width: 400px;">
+      <i class="fas fa-paw" style="font-size: 60px; color: var(--color-primario); margin-bottom: 15px;"></i>
+      <h1 style="font-size: 22px;">BIENVENIDO A EL MONO</h1>
+      <p style="margin-bottom: 25px;">Tu tienda de mascotas en Colombia</p>
+      <button onclick="irALogin()" style="width: 100%; padding: 12px; background: var(--color-primario); color: #fff; border-radius: 10px; font-family: 'Fredoka One', cursive; font-size: 15px; cursor: pointer; border: none;">Ingresar al Sistema</button>
+    </div>
+  </div>
+
+  <div id="login" style="display:none">
+    <div class="caja-login">
+      <i class="fas fa-paw"></i>
+      <h1>PET STORE EL MONO</h1>
+      <p>Tu tienda de mascotas en Colombia</p>
+      <input type="text" id="usuario" placeholder="Usuario">
+      <input type="password" id="clave" placeholder="Contrasena">
+      <button onclick="hacerLogin()">Ingresar</button>
+      <div id="msg-login"></div>
+      <div id="recuperar-contenedor" style="display:none; margin-top: 15px;">
+        <p style="font-size: 12px; color: var(--color-texto-secundario);">¿Fuiste tú? Verifica tu identidad</p>
+        <button onclick="abrirModalRecuperar()" class="tu-clase-azul" style="background:blue; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer; width:100%;">Desbloquear mi cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tienda" style="display:none">
+
+    <header>
+      <div class="barra">
+        <div class="logo"><i class="fas fa-paw"></i> PET STORE EL MONO</div>
+        <nav id="menu-nav">
+          <a href="#" onclick="irA('productos');return false">Productos</a>
+          <a href="#" onclick="irA('api-externa');return false">Adopciones</a>
+          <a href="#" onclick="irA('contacto');return false">Contacto</a>
+        </nav>
+        <div class="botones-barra">
+          <button onclick="cambiarTema()"><i class="fas fa-moon" id="icono-tema"></i></button>
+          <button onclick="abrirCarrito()"><i class="fas fa-cart-shopping"></i><span id="contador">0</span></button>
+          <button class="btn-cel" onclick="toggleMenu()"><i class="fas fa-bars" id="icono-menu"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div id="bienvenida" style="display:none"></div>
+
+    <div class="banner" id="banner">
+      <i class="fas fa-paw paw1"></i>
+      <i class="fas fa-paw paw2"></i>
+      <i class="fas fa-paw paw3"></i>
+      <div class="banner-texto" id="banner-texto">
+        <h2>20% de descuento en comida para mascotas</h2>
+        <p>Alimentos premium con precios especiales</p>
+        <button onclick="irA('productos')">Ver productos</button>
+      </div>
+      <div class="banner-puntos">
+        <span class="punto activo" onclick="cambiarBanner(0)"></span>
+        <span class="punto" onclick="cambiarBanner(1)"></span>
+        <span class="punto" onclick="cambiarBanner(2)"></span>
+      </div>
+    </div>
+
+    <section id="api-externa" class="contenedor">
+      <h2><i class="fas fa-paw"></i> Perros en Adopción <i class="fas fa-paw"></i></h2>
+      <p style="color: var(--color-texto-secundario); margin-bottom:20px;"></p>
+      <div id="mensaje-api" style="display:none; text-align:center; padding: 20px; color: var(--color-primario); font-weight:bold;">
+        <i class="fas fa-spinner fa-spin"></i> Cargando datos de Internet...
+      </div>
+      <div id="error-api" style="display:none; text-align:center; padding: 20px; color: var(--color-error); font-weight:bold;"></div>
+      <div class="grilla" id="grilla-api" style="grid-template-columns: repeat(4, 1fr);"></div>
+    </section>
+
+    <section id="productos" class="contenedor">
+      <h2><i class="fas fa-paw"></i> Nuestros Productos <i class="fas fa-paw"></i></h2>
+      <div class="filtros">
+        <button class="btn-filtro activo" onclick="filtrar('Todos')">Todos</button>
+        <button class="btn-filtro" onclick="filtrar('Perro')">Perro</button>
+        <button class="btn-filtro" onclick="filtrar('Gato')">Gato</button>
+        <button class="btn-filtro" onclick="filtrar('Accesorios')">Accesorios</button>
+      </div>
+      <div class="grilla" id="grilla"></div>
+    </section>
+
+    <section id="contacto" class="contenedor-chico">
+      <h2>Atencion al Cliente</h2>
+      <p>Estamos para ayudarte con cualquier consulta</p>
+      <div class="grilla-contacto">
+        <div class="tarjeta-contacto"><i class="fas fa-location-dot"></i><div><b>Direccion</b><p>Calle 45 #12-30, Bogota, Colombia</p></div></div>
+        <div class="tarjeta-contacto"><i class="fas fa-phone"></i><div><b>Telefono</b><p>+57 300 123 4567</p></div></div>
+        <div class="tarjeta-contacto"><i class="fab fa-whatsapp"></i><div><b>WhatsApp</b><p>+57 300 123 4567</p></div></div>
+        <div class="tarjeta-contacto"><i class="fas fa-clock"></i><div><b>Horario</b><p>Lun a Sab: 8:00 AM - 7:00 PM</p></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-arriba">
+        <div class="footer-logo"><i class="fas fa-paw"></i><h3>PET STORE EL MONO</h3><p>Tu tienda de mascotas favorita en Colombia</p></div>
+        <div class="footer-cols">
+          <div><b>Enlaces</b><a href="#" onclick="irA('productos');return false">Productos</a><a href="#" onclick="irA('contacto');return false">Contacto</a></div>
+          <div><b>Metodos de Pago</b><p><i class="fas fa-credit-card"></i> Mastercard</p><p><i class="fas fa-money-bill"></i> Efecty</p><p><i class="fas fa-mobile-screen"></i> Nequi</p><p>PSE - Davivienda - Pago en tienda</p></div>
+        </div>
+      </div>
+      <div class="footer-pie">PET STORE EL MONO - 2024 - Todos los derechos reservados</div>
+    </footer>
+
+    <a href="https://wa.me/573022482947" target="_blank" class="wp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <div id="modal" class="modal" style="display:none">
+      <div class="modal-fondo" onclick="cerrarModalProducto()"></div>
+      <div class="modal-caja">
+        <button class="modal-x" onclick="cerrarModalProducto()"><i class="fas fa-xmark"></i></button>
+        <div id="modal-datos"></div>
+      </div>
+    </div>
+
+    <div id="carrito-sidebar" class="sidebar">
+      <div class="sidebar-fondo" onclick="cerrarCarrito()"></div>
+      <div class="sidebar-caja">
+        <div class="sidebar-top"><h3><i class="fas fa-cart-shopping"></i> Mi Carrito</h3><button onclick="cerrarCarrito()"><i class="fas fa-xmark"></i></button></div>
+        <div class="sidebar-lista" id="lista-carrito"></div>
+        <div class="sidebar-total" id="total-carrito"></div>
+        <div class="sidebar-botones" id="botones-carrito" style="display:none">
+          <button class="btn-pagar" onclick="pagar()"><i class="fab fa-whatsapp"></i> Pagar</button>
+          <button class="btn-vaciar" onclick="vaciarCarrito()"><i class="fas fa-trash-can"></i> Vaciar</button>
+          <div id="seccion-direccion" style="display:none; padding: 15px; border-top: 1px solid var(--color-borde);">
+          <h4 style="font-size: 13px; margin-bottom: 10px;">Datos de Envío</h4>
+          <input type="text" id="input-direccion" placeholder="Calle, Carrera, Barrio..." style="margin-bottom: 8px;">
+          <input type="text" id="input-ciudad" placeholder="Ciudad (Ej: Bogotá)" style="margin-bottom: 8px;">
+          <button class="btn-pagar" onclick="finalizarPedido()"><i class="fab fa-whatsapp"></i> Confirmar Pedido</button>
+       </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="modalDesbloqueo" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 5000; justify-content: center; align-items: center;">
+    <div style="background: #222; padding: 30px; border-radius: 10px; border: 2px solid #ff6b00; width: 350px; color: white;">
+      <h3 style="text-align: center; color: #ff6b00;">Recuperar Cuenta</h3>
+      <div id="paso1">
+        <p style="font-size: 14px; text-align: center;">Paso 1: Ingresa tu nombre de usuario</p>
+        <input type="text" id="recuperarUser" placeholder="Usuario" style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; box-sizing: border-box;">
+        <button onclick="irPaso2()" style="width: 100%; padding: 10px; background: #ff6b00; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Siguiente</button>
+      </div>
+      <div id="paso2" style="display: none;">
+        <p style="font-size: 14px; text-align: center;">Paso 2: Ingresa tu nueva contraseña</p>
+        <input type="password" id="nuevaPass" placeholder="Nueva contraseña" style="width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; box-sizing: border-box;">
+        <div style="display: flex; gap: 10px;">
+          <button onclick="irPaso1()" style="width: 50%; padding: 10px; background: #555; color: white; border: none; border-radius: 5px; cursor: pointer;">Atrás</button>
+          <button onclick="ejecutarDesbloqueo()" style="width: 50%; padding: 10px; background: #ff6b00; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Desbloquear</button>
+        </div>
+      </div>
+      <button onclick="cerrarModalRecuperar()" style="width: 100%; margin-top: 15px; padding: 8px; background: transparent; color: #888; border: 1px solid #555; border-radius: 5px; cursor: pointer;">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
